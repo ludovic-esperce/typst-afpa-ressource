@@ -1,6 +1,10 @@
 #import "@local/afpa-ressource:0.1.0": afpa-ressource
 #import "@local/afpa-ressource:0.1.0": info-box
 #import "@local/afpa-ressource:0.1.0": tip-box
+#import "@local/afpa-ressource:0.1.0": example-box
+#import "@local/afpa-ressource:0.1.0": code-box
+#import "@local/afpa-ressource:0.1.0": make-ref
+#import "@local/afpa-ressource:0.1.0": make-box-label
 
 // Déclaration des variables
 #let title = "Modèle de document pédagogique Afpa"
@@ -44,7 +48,7 @@ Vous pouvez consulter le site suivant afin de voir si typst est disponible pour 
 
 === MacOS
 
-Via Brew : 
+Via Brew :
 ```bash
 brew install typst
 ```
@@ -58,7 +62,7 @@ Pour rendre le package utilisable sur votre ordinateur une solution est de clone
 %AppData%\Local\typst\packages\local\afpa-template\0.1.0
 ```
 
-Avec `%AppData%` étant contenu dans le dossier utilisateur. 
+Avec `%AppData%` étant contenu dans le dossier utilisateur.
 
 == Création d'un nouveau document
 
@@ -156,6 +160,88 @@ Ce qui suit est une boîte des indices et peut être ajoutée en utilisant le co
 #tip-box("Indice")[
   Test de contenu
 ]
+
+Ce qui suit est une boîte donnant un exemple et peut être ajoutée en utilisant le code suivant :
+
+````typst
+#example-box(1)[
+```python
+def fibo(n):
+    """Calculates nth fibonacci number
+
+    Keyword arguments:
+    n -- the position of the wished fibonacci number
+    """
+    if n < 2:
+        return 1
+    else:
+        return fibo(n - 1) + fibo(n - 2)
+```
+]
+````
+
+#example-box(1)[
+```python
+def fibo(n):
+    """Calculates nth fibonacci number
+
+    Keyword arguments:
+    n -- the position of the wished fibonacci number
+    """
+    if n < 2:
+        return 1
+    else:
+        return fibo(n - 1) + fibo(n - 2)
+```
+]
+
+Ce qui suit est une boîte donnant du code et peut être ajoutée en utilisant le code suivant :
+````typst
+#code-box("Fonction fibo")[
+```python
+def fibo(n):
+    """Calculates nth fibonacci number
+
+    Keyword arguments:
+    n -- the position of the wished fibonacci number
+    """
+    if n < 2:
+        return 1
+    else:
+        return fibo(n - 1) + fibo(n - 2)
+```
+]
+````
+
+#code-box("Fonction fibo")[
+```python
+def fibo(n):
+    """Calculates nth fibonacci number
+
+    Keyword arguments:
+    n -- the position of the wished fibonacci number
+    """
+    if n < 2:
+        return 1
+    else:
+        return fibo(n - 1) + fibo(n - 2)
+```
+]
+
+Pour faire un lien sur un exemple auto-numéroté :
+```typst
+#make-ref(1, "ex", "Exemple")
+```
+
+voir #make-ref(1, "ex", "Exemple")
+
+Pour faire un lien sur du code nommé :
+```typst
+#make-ref("Fonction fibo", "code", "Code : ")
+```
+
+voir #make-ref("Fonction fibo", "code", "Code : ")
+
 
 #pagebreak()
 
