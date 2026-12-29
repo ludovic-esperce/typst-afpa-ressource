@@ -9,6 +9,20 @@
 
 #let current-section = state("current-section", "")
 
+#let date-heure = sys.inputs.at(
+  "now",
+  default: datetime.today().display("[year]/[month]/[day]")
+)
+
+// Mettre une majuscule au début d'une chaine
+#let ucfirst(s) = {
+  if s.len() > 0 {
+    upper(s.first()) + lower(s.slice(1))
+  } else {
+    s
+  }
+}
+
 //  Titres de chapitre
 #let chapter(number: none, title, new-page: true) = {
   current-section.update(title)
@@ -165,29 +179,19 @@
   v(0.8em)
 }
 
-
-
-// util function to pad anything with n characters (padding)
 #let str-pad(n, width, padding) = {
     let s = str(n)
     padding * calc.max(0, width - s.len()) + s
 }
 
-// util function to create numbered label (=anchor)
-// Example :
-// make-box-label(2, "Toto") creates a label named "Toto-003"
 #let make-box-label(id, prefix) = {
     label(prefix + "-" + str-pad(id, 3, "0"))
 }
 
-// util function to create a reference on a label created with make-box-label
-// Example :
-// `make-ref(2, "Toto")` will create a link to the anchor created with `make-box-label(2, "Toto")`
 #let make-ref(id, prefix, txt) =  {
   link(make-box-label(id, prefix))[#txt #id]
 }
 
-// Encart "Exemple"
 #let example-box(id, body) = {
   block(
     width: 100%,
@@ -217,7 +221,34 @@
   v(0.8em)
 }
 
-
+#let code-box(id, body) = {
+  block(
+    width: 100%,
+    inset: 12pt,
+    radius: 3pt,
+  )[
+    #grid(
+      columns: (auto, 1fr),
+      column-gutter: 10pt,
+      align: (top, top),
+      [
+        #box(
+          width: 22pt, height: 22pt,
+          fill: afpa-blue,
+        )[
+          #align(center + horizon)[#text(fill: white, size: 12pt)[📖]]
+        ]
+      ],
+      [
+        #text(weight: "bold", fill: afpa-blue, size: 12pt)[#id]
+        #v(0.3em)
+        #make-box-label(id, "code")
+        #body
+      ]
+    )
+  ]
+  v(0.8em)
+}
 
 //  Page de crédits — insérée automatiquement en fin de document
 #let credits-page() = {
@@ -270,6 +301,8 @@
 
   show link: set text(fill: afpa-orange)
 
+  let uctitle = ucfirst(title)
+
   set page(
     paper: "a4",
     margin: (top: 3.4cm, bottom: 2.2cm, x: 2cm),
@@ -295,7 +328,7 @@
                       #box(width: 1pt, height: 1.6cm, fill: white)
                     ],
                     [
-                      #text(fill: white, size: 14pt, weight: "bold")[#title] \
+                      #text(fill: white, size: 14pt, weight: "bold")[#uctitle] \
                       #text(fill: white, size: 10.5pt)[#current-section.get()]
                     ],
                   )
@@ -312,7 +345,10 @@
       v(0.25em)
       align(right)[
         #text(size: 9pt, weight: "bold", fill: afpa-dark)[
-          P/#counter(page).display()
+          /* P/#counter(page).display() */
+          Compilé le #date-heure
+          #h(1fr)
+          P / #counter(page).display("1 sur 1", both: true)
         ]
       ]
     },
